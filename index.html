@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla de Factura</title>
+    <!-- <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            background-color: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        /* Estilos para la tabla */
+        .detalle-factura {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 16px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        /* Estilos para thead */
+        .detalle-factura thead {
+            background: linear-gradient(to right, #3498db, #2c3e50);
+            color: white;
+            text-align: left;
+        }
+        
+        /* Estilos para th */
+        .detalle-factura th {
+            padding: 16px 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Estilos para tr */
+        .detalle-factura tr {
+            border-bottom: 1px solid #e0e0e0;
+            transition: background-color 0.2s;
+        }
+        
+        .detalle-factura tr:last-child {
+            border-bottom: none;
+        }
+        
+        .detalle-factura tr:hover {
+            background-color: #f6f9ff;
+        }
+        
+        /* Estilos para tbody */
+        .detalle-factura tbody {
+            background-color: white;
+        }
+        
+        /* Estilos para td */
+        .detalle-factura td {
+            padding: 14px 15px;
+            color: #2c3e50;
+        }
+        
+        /* Estilo para filas pares */
+        .detalle-factura tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .detalle-factura tbody tr:nth-child(even):hover {
+            background-color: #f1f7ff;
+        }
+        
+        /* Estilo para la fila de total */
+        .total-row {
+            background-color: #e8f4ff !important;
+            font-weight: bold;
+            border-top: 2px solid #3498db;
+        }
+        
+        .total-row td {
+            color: #2c3e50;
+            font-size: 17px;
+        }
+        
+        .total-label {
+            text-align: right;
+            padding-right: 20px;
+        }
+        
+        /* Estilo para el encabezado de la factura */
+        .factura-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .empresa-info h2 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .factura-info {
+            text-align: right;
+        }
+        
+        .factura-info div {
+            margin-bottom: 8px;
+        }
+        
+        .factura-numero {
+            font-size: 18px;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .factura-fecha {
+            color: #24E9AE;
+            margin-left: 12rem;
+            
+        }
+    </style> -->
+</head>
+<body>
+    <div class="container">
+        <h1>Factura</h1>
+        
+        <div class="factura-header" >
+            <div class="empresa-info">
+                <h2>Muebleria MundodeMate</h2>
+                <div>Calle Argentina 2169</div>
+                <div>+55-11-3896-8148</div>
+                <div>mundodemate@yopmail.com</div>
+            </div>
+            
+            <div class="factura-info">
+                <div class="factura-numero">Factura: #00001</div>
+                <div class="factura-fecha">Fecha: 11/05/2023</div>
+                <div>Cliente: Diego Gómez</div>
+            </div>
+        </div>
+        
+        <table class="detalle-factura">
+            <thead>
+                <tr>
+                    <th>Descripción</th>
+                    <th>Cantidad</th>
+                    <th>Precio Unitario</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Mesa de comedor de roble</td>
+                    <td>1</td>
+                    <td>$250.00</td>
+                    <td>$250.00</td>
+                </tr>
+                <tr>
+                    <td>Sillas ergonómicas</td>
+                    <td>4</td>
+                    <td>$45.00</td>
+                    <td>$180.00</td>
+                </tr>
+                <tr>
+                    <td>Sillón reclinable</td>
+                    <td>2</td>
+                    <td>$120.00</td>
+                    <td>$240.00</td>
+                </tr>
+                <tr>
+                    <td>Lámpara de techo</td>
+                    <td>1</td>
+                    <td>$75.50</td>
+                    <td>$75.50</td>
+                </tr>
+            
+            </tbody>
+        </table>
+        
+        <table class="detalle-factura">
+            <thead>
+                <tr>
+                    <th>Descripción</th>
+                    <th>Cantidad</th>
+                    <th>Precio Unitario</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Mesa de comedor de roble</td>
+                    <td>1</td>
+                    <td>$250.00</td>
+                    <td>$250.00</td>
+                </tr>
+                <tr>
+                    <td>Sillas ergonómicas</td>
+                    <td>4</td>
+                    <td>$45.00</td>
+                    <td>$180.00</td>
+                </tr>
+                <tr>
+                    <td>Sillón reclinable</td>
+                    <td>2</td>
+                    <td>$120.00</td>
+                    <td>$240.00</td>
+                </tr>
+                <tr>
+                    <td>Lámpara de techo</td>
+                    <td>1</td>
+                    <td>$75.50</td>
+                    <td>$75.50</td>
+                </tr>
+                <tr class="total-row">
+                    <td colspan="3" class="total-label">TOTAL:</td>
+                    <td>$745.50</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

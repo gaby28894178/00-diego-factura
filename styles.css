@@ -1,0 +1,523 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.fecha-factura{
+    color: #dc3545;
+}
+body {
+    background: linear-gradient(135deg, #f5f7f9 0%, #e4e8ed 100%);
+    color: #333;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.app-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+.app-header {
+    background: #3a7bd5;
+    color: white;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.app-header h1 {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.app-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.app-button {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.app-button:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.container {
+    padding: 25px;
+}
+
+.factura-header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 30px 0 20px;
+    border-bottom: 2px solid #3a7bd5;
+    position: relative;
+}
+
+.factura-header img {
+    margin-bottom: 25px;
+    margin-top: 3px;
+}
+
+.factura-titulo {
+    color: #3a7bd5;
+    font-size: 32px;
+    margin-bottom: 8px;
+    font-weight: 700;
+
+}
+
+.factura-numero {
+    font-size: 18px;
+    color: #666;
+    /* background: #114ABB; */
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    margin-left: 43rem;
+    
+}
+
+.empresa-info {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    position: relative;
+}
+
+.empresa-info::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 20px;
+    bottom: 20px;
+    width: 4px;
+    background: #3a7bd5;
+    border-radius: 4px;
+}
+
+.empresa-info h3 {
+    color: #3a7bd5;
+    margin-bottom: 12px;
+    grid-column: span 2;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-item i {
+    color: #3a7bd5;
+    width: 20px;
+}
+
+.section-title {
+    color: #3a7bd5;
+    margin: 25px 0;
+    text-align: center;
+    font-size: 1.6em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.datos-cliente {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 16px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+}
+
+.datos-cliente th {
+    display: inline-block;
+    width: 30%;
+    padding: 8px 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    background: linear-gradient(to right, #3498db, #2c3e50);
+    color: white;
+    border-bottom: none;
+}
+
+.datos-cliente td {
+    display: inline-block;
+    width: 70%;
+    padding: 8px 15px;
+    color: #2c3e50;
+}
+
+.datos-cliente tr {
+    display: flex;
+    align-items: center;
+    margin: 4px 0;
+    border-bottom: 1px solid #e0e0e0;
+    transition: background-color 0.2s;
+}
+
+.datos-cliente tr:hover {
+    background-color: #f6f9ff;
+}
+
+.datos-cliente td {
+    padding: 14px 15px;
+    color: #2c3e50;
+}
+
+.datos-cliente tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.datos-cliente td {
+    vertical-align: middle;
+    padding: 12px 15px;
+}
+
+.datos-cliente td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.datos-cliente td:first-child {
+    width: 35%;
+    font-weight: bold;
+}
+
+.datos-cliente i {
+    margin-right: 10px;
+    color: #3a7bd5;
+}
+
+.datos-cliente h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.dato-item {
+    display: table-row;
+}
+
+.dato-item i {
+    display: table-cell;
+    padding: 10px 15px;
+    vertical-align: middle;
+    width: 40px;
+}
+
+.dato-item span {
+    display: table-cell;
+    padding: 10px 15px;
+    vertical-align: middle;
+}
+
+.cliente-field {
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.cliente-field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #555;
+    font-size: 14px;
+}
+
+.cliente-field .value {
+    padding: 8px;
+    background: white;
+    border-radius: 6px;
+    min-height: 20px;
+    border: 1px solid #eee;
+}
+
+.detalle-factura {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 16px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.detalle-factura thead {
+    background: linear-gradient(to right, #3498db, #2c3e50);
+    color: white;
+    text-align: left;
+}
+
+.detalle-factura th {
+    padding: 16px 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+.detalle-factura tr {
+    border-bottom: 1px solid #e0e0e0;
+    transition: background-color 0.2s;
+}
+
+.detalle-factura tr:hover {
+    background-color: #f6f9ff;
+}
+
+.detalle-factura tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.total-row {
+    background-color: #e8f4ff !important;
+    font-weight: bold;
+    border-top: 2px solid #3498db;
+}
+
+.totales {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.total-field {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    align-items: center;
+}
+
+.total-field.final {
+    background: #3a7bd5;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.informacion-pago {
+    background: #e8f4ff;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border-left: 4px solid #3a7bd5;
+}
+
+.informacion-pago h3 {
+    color: #3a7bd5;
+    margin-bottom: 10px;
+}
+
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.app-button-large {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+}
+
+.btn-editar {
+    background: #3a7bd5;
+    color: white;
+}
+
+.btn-imprimir {
+    background: #28a745;
+    color: white;
+}
+
+.app-button-large:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.modal-contenido {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-header h2 {
+    color: #3a7bd5;
+    font-size: 22px;
+}
+
+.cerrar-modal {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+    transition: color 0.3s;
+}
+
+.cerrar-modal:hover {
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #3a7bd5;
+    outline: none;
+}
+
+.form-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.modal-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-cancelar {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-guardar {
+    background: #28a745;
+    color: white;
+}
+
+.logo {
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    width: 100px;
+    transform: translateY(-10%);
+}
+    
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .datos-cliente,
+    .form-columns {
+        grid-template-columns: 1fr;
+    }
+    
+    .totales {
+        grid-template-columns: 1fr;
+    }
+    
+    .empresa-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .app-footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .app-button-large {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Ocultar elementos exclusivos de impresión en pantalla */
+.print-footer { display: none; }
+.print-header {
+  display: none;
+}

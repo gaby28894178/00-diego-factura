@@ -1,0 +1,20 @@
+/* --- MARCA DE AGUA PARA IMPRESIÓN --- */
+@media print {
+  .marca-de-agua {
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    font-size: 6rem;
+    color: #DA1010;
+    opacity: 0.15;
+    z-index: 0;
+    pointer-events: none;
+    width: 100vw;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    letter-spacing: 0.2em;
+    user-select: none;
+  }
+}
