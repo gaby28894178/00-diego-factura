@@ -5,67 +5,627 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Factura - Muebleria MundodeMate</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="marcaDeAgua.css" media="print" />
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="print.css">
-    <link rel="stylesheet" href="">
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7f9;
+            color: #333;
+            line-height: 1.6;
+            padding: 0 4%; /* Margen del 4% a cada lado */
+        }
+        
+        .app-container {
+            max-width: 100%;
+            margin: 20px auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .app-header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .app-header h1 {
+            font-size: 22px;
+            font-weight: 600;
+            max-width: 70%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            text-align: left;
+        }
+        
+        .container {
+            padding: 20px;
+        }
+        
+        /* Estilos para la factura */
+        .factura-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            height: 80px;
+            margin-top: 10px;
+        }
+        
+        .factura-titulo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .factura-numero, .factura-fecha {
+            font-size: 16px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .empresa-info {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3a7bd5;
+        }
+        
+        .empresa-columnas {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        
+        .empresa-columna {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .empresa-info h3, .informacion-pago h3, .section-title {
+            color: #3a7bd5;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            grid-column: 1 / -1;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .info-item i {
+            margin-right: 10px;
+            color: #3a7bd5;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .informacion-pago {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3a7bd5;
+        }
+        
+        .section-title {
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+        }
+        
+        /* Tablas */
+        .detalle-factura {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        .detalle-factura th, .detalle-factura td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .detalle-factura th {
+            background-color: #3a7bd5;
+            color: white;
+        }
+        
+        .detalle-factura tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .detalle-cliente td {
+            font-weight: 500;
+        }
+        
+        /* Botones de acción en tablas */
+        .acciones-btn {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-editar-tabla, .btn-eliminar-tabla {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .btn-editar-tabla {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .btn-eliminar-tabla {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .btn-editar-tabla:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-eliminar-tabla:hover {
+            background-color: #c0392b;
+        }
+        
+        /* Totales */
+        .totales {
+            text-align: right;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .total-field {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .total-field.final {
+            font-size: 20px;
+            font-weight: bold;
+            color: #3a7bd5;
+            border-top: 2px solid #3a7bd5;
+            padding-top: 10px;
+        }
+        
+        /* Botones principales */
+        .app-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .app-button-large {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .app-button-large i {
+            margin-right: 10px;
+        }
+        
+        .btn-editar {
+            background: #3a7bd5;
+            color: white;
+        }
+        
+        .btn-editar:hover {
+            background: #2a5b9d;
+        }
+        
+        .btn-imprimir {
+            background: #2ecc71;
+            color: white;
+        }
+        
+        .btn-imprimir:hover {
+            background: #27ae60;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            overflow: auto;
+        }
+        
+        .modal-contenido {
+            background-color: white;
+            margin: 5% auto;
+            padding: 25px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-header h2 {
+            color: #3a7bd5;
+        }
+        
+        .cerrar-modal {
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        
+        .cerrar-modal:hover {
+            color: #000;
+        }
+        
+        .form-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .form-group input, .form-group select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .btn-cancelar {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .btn-cancelar:hover {
+            background: #c0392b;
+        }
+        
+        .btn-guardar {
+            background: #2ecc71;
+            color: white;
+        }
+        
+        .btn-guardar:hover {
+            background: #27ae60;
+        }
+        
+        /* Estilos de impresión - MEJORADOS */
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+                width: 100%;
+                margin: 0;
+                font-size: 12px;
+            }
+            
+            .app-container {
+                box-shadow: none;
+                margin: 0;
+                max-width: 100%;
+                width: 100%;
+            }
+            
+            .container {
+                padding: 15px;
+                width: 100%;
+            }
+            
+            .app-footer, .app-header {
+                display: none;
+            }
+            
+            .print-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 15px;
+                padding-bottom: 15px;
+                border-bottom: 1px solid #ddd;
+                width: 100%;
+            }
+            
+            .print-logo {
+                height: 60px;
+            }
+            
+            .print-footer {
+                display: block;
+                text-align: center;
+                margin-top: 20px;
+                padding-top: 15px;
+                border-top: 1px solid #ddd;
+                font-style: italic;
+                color: #777;
+                font-size: 11px;
+                width: 100%;
+            }
+            
+            /* Ajustar tablas para impresión */
+            .detalle-factura {
+                font-size: 11px;
+                width: 100%;
+            }
+            
+            .detalle-factura th, .detalle-factura td {
+                padding: 6px 8px;
+            }
+            
+            /* Ajustar espaciado general */
+            .empresa-info, .informacion-pago {
+                padding: 10px;
+                margin-bottom: 15px;
+            }
+            
+            .empresa-columnas {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .section-title {
+                margin: 15px 0 10px 0;
+                font-size: 14px;
+            }
+            
+            .totales {
+                margin: 15px 0;
+            }
+            
+            .total-field {
+                font-size: 14px;
+                margin-bottom: 5px;
+            }
+            
+            .total-field.final {
+                font-size: 16px;
+            }
+            
+            /* Ocultar elementos no necesarios en impresión */
+            .modal, .btn-agregar-producto, .app-button-large, .acciones-btn {
+                display: none !important;
+            }
+        }
+        
+        @media screen {
+            .print-header, .print-footer {
+                display: none;
+            }
+        }
+        
+        /* Estilos para la marca de agua al imprimir */
+        @media print {
+            body::after {
+                content: "Muebleria MundodeMate";
+                position: fixed;
+                top: 40%;
+                left: 0;
+                right: 0;
+                text-align: center;
+                font-size: 60px;
+                color: rgba(0, 0, 0, 0.05);
+                transform: rotate(-45deg);
+                z-index: -1;
+                pointer-events: none;
+            }
+            
+            /* Asegurar que el contenido no se desborde */
+            .factura-header, .empresa-info, .detalle-factura, .totales, .informacion-pago {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+        
+        /* Botón para agregar producto */
+        .btn-agregar-producto {
+            background: #3a7bd5;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn-agregar-producto:hover {
+            background: #2a5b9d;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .empresa-columnas {
+                grid-template-columns: 1fr;
+            }
+            
+            .app-header h1 {
+                font-size: 18px;
+                max-width: 60%;
+            }
+            
+            .factura-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .logo {
+                margin-top: 15px;
+                align-self: center;
+            }
+            
+            .acciones-btn {
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
 <body>
     <div class="app-container">
         <div class="app-header">
             <h1>Muebleria MundodeMate - Sistema de Facturación</h1>
-            <!-- <div class="app-actions">
-                <button class="app-button" title="Configuración">
-                    <i class="fas fa-cog"></i>
-                </button>
-                <button class="app-button" title="Ayuda">
-                    <i class="fas fa-question"></i>
-                </button>
-            </div> -->
         </div>
         
         <div class="container">
-            <!-- INICIO: Encabezado de impresión (PRINT HEADER) -->
+            <!-- Encabezado de impresión (solo visible al imprimir) -->
             <div class="print-header">
-                <img class="print-logo" src="img/logo_blanco.png" alt="Logo Muebleria MundodeMate">
+                <img class="print-logo" src="./img/logo_blanco.png" alt="Logo Muebleria MundodeMate">
                 <div class="print-header-info">
                     <div class="factura-titulo">FACTURA</div>
-                    <div class="factura-numero">N° 00001</div>
-                    <div class="factura-fecha" >Fecha: <span id="fecha-impresion"></span></div>
+                    <div class="factura-numero">N° <span id="numero-factura-impresion"></span></div>
+                    <div class="factura-fecha">Fecha: <span id="fecha-impresion"></span></div>
                 </div>
             </div>
-            <!-- FIN: Encabezado de impresión (PRINT HEADER) -->
+            
+            <!-- Encabezado de factura (visible en pantalla) -->
             <div class="factura-header">
                 <div>
                     <div class="factura-titulo">FACTURA</div>
-                    <div  class="factura-numero">Factura: <span id="numero-factura"></span></div>
-                    <div class="factura-fecha" style="margin-left: auto; position: relative; left: 22rem;" >Fecha: <span id="fecha-actual"></span></div>
+                    <div class="factura-numero">Factura: <span id="numero-factura"></span></div>
+                    <div class="factura-fecha">Fecha: <span id="fecha-actual"></span></div>
                 </div>
-                <img style="margin-left: -122px;" class="logo" src="img/logo_blanco.png" alt="Logo Muebleria MundodeMate">
+                <img class="logo" src="./img/logo_blanco.png" alt="Logo Muebleria MundodeMate">
             </div>
             
+            <!-- Información de la empresa en 4 columnas -->
             <div class="empresa-info">
                 <h3>DATOS DE LA EMPRESA</h3>
-                <div class="info-item">
-                    <i class="fas fa-store"></i>
-                    <span><strong>Muebleria MundodeMate</strong></span>
-                </div>
-                <div class="info-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>mundodemate@yopmail.com</span>
-                </div>
-                <div class="info-item">
-                    <i class="fas fa-phone"></i>
-                    <span>+55-11-3896-8148</span>
-                </div>
-                <div class="info-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <span>Calle Argentina 2169</span>
+                <div class="empresa-columnas">
+                    <div class="empresa-columna">
+                        <div class="info-item">
+                            <i class="fas fa-store"></i>
+                            <span><strong>Muebleria MundodeMate</strong></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+55-11-3896-8148</span>
+                        </div>
+                    </div>
+                    
+                    <div class="empresa-columna">
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>mundodemate@yopmail.com</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-globe"></i>
+                            <span>www.mundodemate.com</span>
+                        </div>
+                    </div>
+                    
+                    <div class="empresa-columna">
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Calle Argentina 2169</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-city"></i>
+                            <span>Buenos Aires</span>
+                        </div>
+                    </div>
+                    
+                    <div class="empresa-columna">
+                        <div class="info-item">
+                            <i class="fas fa-id-card"></i>
+                            <span>CUIT: 30-12345678-9</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Inicio Actividad: 01/01/2010</span>
+                        </div>
+                    </div>
                 </div>
             </div>
             
-            <h3 class="section-title"><i class="fas fa-id-card"></i> DATOS DEL CLIENTE</h3>
+            <!-- Datos del cliente -->
+            <div class="section-title-container" style="margin-bottom: 0.89rem;">
+                <h3 class="section-title"><i class="fas fa-id-card"></i> DATOS DEL CLIENTE</h3>
+                <div class="acciones-btn">
+                    <button class="btn-editar-tabla" onclick="editarCliente()">
+                        <i class="fas fa-edit"></i> Editar
+                    </button>
+                    <button class="btn-eliminar-tabla" onclick="eliminarCliente()">
+                        <i class="fas fa-trash"></i> Eliminar
+                    </button>
+                </div>
+            </div>
             
             <table class="detalle-factura detalle-cliente">
                 <thead>
@@ -79,16 +639,22 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td id="cliente-nombre"></td>
-                        <td id="cliente-apellido"></td>
-                        <td id="cliente-telefono"></td>
-                        <td><span id="cliente-calle"></span> <span id="cliente-altura"></span></td>
-                        <td id="cliente-entre"></td>
+                        <td id="cliente-nombre">Juan</td>
+                        <td id="cliente-apellido">Pérez</td>
+                        <td id="cliente-telefono">+54-11-2345-6789</td>
+                        <td><span id="cliente-calle">Av. Siempre Viva</span> <span id="cliente-altura">742</span></td>
+                        <td id="cliente-entre">Calle Falsa y Otra Calle</td>
                     </tr>
                 </tbody>
             </table>
             
-            <h3 class="section-title">DETALLE</h3>
+            <!-- Detalle de productos -->
+            <div class="section-title-container" style="margin-bottom: 0.89rem;">
+                <h3 class="section-title">DETALLE</h3>
+                <button class="btn-agregar-producto" onclick="agregarProductoDesdeVista()">
+                    <i class="fas fa-plus"></i> Agregar Producto
+                </button>
+            </div>
             
             <table class="detalle-factura">
                 <thead>
@@ -97,31 +663,84 @@
                         <th>Cantidad</th>
                         <th>Precio Unitario</th>
                         <th>Total</th>
+                        <th>Acciones</th>
                     </tr>
                 </thead>
-                <tbody id="detalle-body"></tbody>
+                <tbody id="detalle-body">
+                    <tr>
+                        <td>Sillón Esquinero</td>
+                        <td>1</td>
+                        <td>$450.00</td>
+                        <td>$450.00</td>
+                        <td>
+                            <div class="acciones-btn">
+                                <button class="btn-editar-tabla" onclick="editarProducto(0)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-eliminar-tabla" onclick="eliminarProducto(0)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Mesa de Centro</td>
+                        <td>1</td>
+                        <td>$120.00</td>
+                        <td>$120.00</td>
+                        <td>
+                            <div class="acciones-btn">
+                                <button class="btn-editar-tabla" onclick="editarProducto(1)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-eliminar-tabla" onclick="eliminarProducto(1)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Silla de Comedor</td>
+                        <td>4</td>
+                        <td>$85.00</td>
+                        <td>$340.00</td>
+                        <td>
+                            <div class="acciones-btn">
+                                <button class="btn-editar-tabla" onclick="editarProducto(2)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-eliminar-tabla" onclick="eliminarProducto(2)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
             </table>
             
+            <!-- Totales -->
             <div class="totales">
                 <div class="total-field">
                     <span>Subtotal:</span>
-                    <span id="subtotal">$0.00</span>
+                    <span id="subtotal">$910.00</span>
                 </div>
                 <div class="total-field">
                     <span>IVA (21%):</span>
-                    <span id="iva">$0.00</span>
+                    <span id="iva">$191.10</span>
                 </div>
                 <div class="total-field final">
                     <span>TOTAL:</span>
-                    <span id="total">$0.00</span>
+                    <span id="total">$1,101.10</span>
                 </div>
             </div>
             
+            <!-- Información de pago -->
             <div class="informacion-pago">
                 <h3>INFORMACIÓN DE PAGO</h3>
                 <p id="info-pago">Contado</p>
             </div>
             
+            <!-- Botones de acción -->
             <div class="app-footer">
                 <button class="app-button-large btn-editar" onclick="abrirModal()">
                     <i class="fas fa-edit"></i> Editar Factura
@@ -133,65 +752,58 @@
         </div>
     </div>
     
-    <!-- INICIO: Pie de impresión (PRINT FOOTER) -->
-    <!-- Elementos ocultos que solo se muestran al imprimir -->
-    
+    <!-- Pie de impresión (solo visible al imprimir) -->
     <div class="print-footer">
         <p>¡Gracias por su compra!</p>
         <p>Muebleria MundodeMate - Calle Argentina 2169 - Tel: +55-11-3896-8148</p>
-
+        <p>Conserve esta factura para garantías y futuras referencias</p>
     </div>
-    <!-- FIN: Pie de impresión (PRINT FOOTER) -->
     
-    <!-- INICIO: MODAL - Editar Factura -->
     <!-- Modal para editar factura -->
     <div class="modal" id="modalFactura">
-        <!-- MODAL: Contenedor principal -->
         <div class="modal-contenido">
-            <!-- MODAL: Encabezado -->
+            <!-- Encabezado del modal -->
             <div class="modal-header">
                 <h2>Completar Datos de Factura</h2>
                 <button class="cerrar-modal" onclick="cerrarModal()">&times;</button>
             </div>
             
-            <!-- MODAL: Sección - Datos del Cliente -->
+            <!-- Datos del cliente -->
             <h3>Datos del Cliente</h3>
-            <!-- MODAL: Campos del Cliente -->
             <div class="form-columns">
                 <div class="form-group">
                     <label for="inputNombre">Nombre</label>
-                    <input type="text" id="inputNombre" />
+                    <input type="text" id="inputNombre" value="Juan" />
                 </div>
                 <div class="form-group">
                     <label for="inputApellido">Apellido</label>
-                    <input type="text" id="inputApellido" />
+                    <input type="text" id="inputApellido" value="Pérez" />
                 </div>
                 <div class="form-group">
                     <label for="inputTelefono">Teléfono</label>
-                    <input type="text" id="inputTelefono" />
+                    <input type="text" id="inputTelefono" value="+54-11-2345-6789" />
                 </div>
                 <div class="form-group">
                     <label for="inputCalle">Calle</label>
-                    <input type="text" id="inputCalle" />
+                    <input type="text" id="inputCalle" value="Av. Siempre Viva" />
                 </div>
                 <div class="form-group">
                     <label for="inputAltura">Altura</label>
-                    <input type="text" id="inputAltura" />
+                    <input type="text" id="inputAltura" value="742" />
                 </div>
                 <div class="form-group">
                     <label for="inputEntre">Entre calles</label>
-                    <input type="text" id="inputEntre" placeholder="Ej: Calle 1 y Calle 2" />
+                    <input type="text" id="inputEntre" placeholder="Ej: Calle 1 y Calle 2" value="Calle Falsa y Otra Calle" />
                 </div>
             </div>
             
-            <!-- MODAL: Sección - Detalle de Productos/Servicios -->
+            <!-- Detalle de productos -->
             <h3>Detalle de Productos/Servicios</h3>
-            <!-- MODAL: Lista dinámica de productos -->
             <div id="productos-container">
                 <div class="form-columns producto">
                     <div class="form-group">
                         <label>Descripción</label>
-                        <input type="text" class="producto-descripcion" />
+                        <input type="text" class="producto-descripcion" value="Sillón Esquinero" />
                     </div>
                     <div class="form-group">
                         <label>Cantidad</label>
@@ -199,17 +811,69 @@
                     </div>
                     <div class="form-group">
                         <label>Precio Unitario</label>
-                        <input type="number" class="producto-precio" min="0" step="0.01" value="0" />
+                        <input type="number" class="producto-precio" min="0" step="0.01" value="450.00" />
+                    </div>
+                    <div class="form-group">
+                        <label>Acciones</label>
+                        <div class="acciones-btn">
+                            <button type="button" class="btn-eliminar-tabla" onclick="eliminarProductoModal(this)">
+                                <i class="fas fa-trash"></i> Eliminar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-columns producto">
+                    <div class="form-group">
+                        <label>Descripción</label>
+                        <input type="text" class="producto-descripcion" value="Mesa de Centro" />
+                    </div>
+                    <div class="form-group">
+                        <label>Cantidad</label>
+                        <input type="number" class="producto-cantidad" min="1" value="1" />
+                    </div>
+                    <div class="form-group">
+                        <label>Precio Unitario</label>
+                        <input type="number" class="producto-precio" min="0" step="0.01" value="120.00" />
+                    </div>
+                    <div class="form-group">
+                        <label>Acciones</label>
+                        <div class="acciones-btn">
+                            <button type="button" class="btn-eliminar-tabla" onclick="eliminarProductoModal(this)">
+                                <i class="fas fa-trash"></i> Eliminar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-columns producto">
+                    <div class="form-group">
+                        <label>Descripción</label>
+                        <input type="text" class="producto-descripcion" value="Silla de Comedor" />
+                    </div>
+                    <div class="form-group">
+                        <label>Cantidad</label>
+                        <input type="number" class="producto-cantidad" min="1" value="4" />
+                    </div>
+                    <div class="form-group">
+                        <label>Precio Unitario</label>
+                        <input type="number" class="producto-precio" min="0" step="0.01" value="85.00" />
+                    </div>
+                    <div class="form-group">
+                        <label>Acciones</label>
+                        <div class="acciones-btn">
+                            <button type="button" class="btn-eliminar-tabla" onclick="eliminarProductoModal(this)">
+                                <i class="fas fa-trash"></i> Eliminar
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
             
-            <!-- MODAL: Botón Agregar Producto -->
-            <button style="margin-top: 10px; background: #3a7bd5; color: white; padding: 10px 15px; border: none; border-radius: 8px; cursor: pointer;" onclick="agregarProducto()">
+            <!-- Botón para agregar producto -->
+            <button class="btn-agregar-producto" onclick="agregarProducto()">
                 <i class="fas fa-plus"></i> Agregar Producto
             </button>
             
-            <!-- MODAL: Forma de Pago -->
+            <!-- Forma de pago -->
             <div class="form-group">
                 <label for="selectPago">Forma de Pago</label>
                 <select id="selectPago">
@@ -221,15 +885,132 @@
                 </select>
             </div>
             
-            <!-- MODAL: Footer (Acciones) -->
+            <!-- Botones de acción del modal -->
             <div class="modal-footer">
                 <button class="app-button-large btn-cancelar" onclick="cerrarModal()">Cancelar</button>
                 <button class="app-button-large btn-guardar" onclick="guardarFactura()">Guardar Factura</button>
             </div>
         </div>
     </div>
-    <!-- FIN: MODAL - Editar Factura -->
 
-    <script src="script.js"></script>
+    <script>
+        // Establecer fecha actual
+        document.addEventListener('DOMContentLoaded', function() {
+            const fecha = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('fecha-actual').textContent = fecha.toLocaleDateString('es-ES', options);
+            document.getElementById('fecha-impresion').textContent = fecha.toLocaleDateString('es-ES', options);
+            
+            // Generar número de factura inicial
+            generarNumeroFactura();
+        });
+        
+        // Función para generar número de factura aleatorio
+        function generarNumeroFactura() {
+            // Generar un número aleatorio entre 10000 y 99999
+            const numeroAleatorio = Math.floor(Math.random() * 90000) + 10000;
+            document.getElementById('numero-factura').textContent = numeroAleatorio;
+            document.getElementById('numero-factura-impresion').textContent = numeroAleatorio;
+        }
+        
+        // Funciones para el modal
+        function abrirModal() {
+            document.getElementById('modalFactura').style.display = 'block';
+        }
+        
+        function cerrarModal() {
+            document.getElementById('modalFactura').style.display = 'none';
+        }
+        
+        // Agregar nuevo producto en el modal
+        function agregarProducto() {
+            const container = document.getElementById('productos-container');
+            const nuevoProducto = document.createElement('div');
+            nuevoProducto.className = 'form-columns producto';
+            nuevoProducto.innerHTML = `
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <input type="text" class="producto-descripcion" placeholder="Descripción del producto" />
+                </div>
+                <div class="form-group">
+                    <label>Cantidad</label>
+                    <input type="number" class="producto-cantidad" min="1" value="1" />
+                </div>
+                <div class="form-group">
+                    <label>Precio Unitario</label>
+                    <input type="number" class="producto-precio" min="0" step="0.01" value="0" />
+                </div>
+                <div class="form-group">
+                    <label>Acciones</label>
+                    <div class="acciones-btn">
+                        <button type="button" class="btn-eliminar-tabla" onclick="eliminarProductoModal(this)">
+                            <i class="fas fa-trash"></i> Eliminar
+                        </button>
+                    </div>
+                </div>
+            `;
+            container.appendChild(nuevoProducto);
+        }
+        
+        // Eliminar producto desde el modal
+        function eliminarProductoModal(boton) {
+            const producto = boton.closest('.producto');
+            producto.remove();
+        }
+        
+        // Agregar producto desde la vista principal
+        function agregarProductoDesdeVista() {
+            abrirModal();
+        }
+        
+        // Editar cliente
+        function editarCliente() {
+            abrirModal();
+        }
+        
+        // Eliminar cliente
+        function eliminarCliente() {
+            if (confirm('¿Está seguro de que desea eliminar los datos del cliente?')) {
+                document.getElementById('cliente-nombre').textContent = '';
+                document.getElementById('cliente-apellido').textContent = '';
+                document.getElementById('cliente-telefono').textContent = '';
+                document.getElementById('cliente-calle').textContent = '';
+                document.getElementById('cliente-altura').textContent = '';
+                document.getElementById('cliente-entre').textContent = '';
+                
+                alert('Datos del cliente eliminados');
+            }
+        }
+        
+        // Editar producto
+        function editarProducto(index) {
+            abrirModal();
+            alert('Editando producto con índice: ' + index);
+        }
+        
+        // Eliminar producto
+        function eliminarProducto(index) {
+            if (confirm('¿Está seguro de que desea eliminar este producto?')) {
+                const detalleBody = document.getElementById('detalle-body');
+                detalleBody.deleteRow(index);
+                alert('Producto eliminado');
+            }
+        }
+        
+        // Guardar factura
+        function guardarFactura() {
+            // Aquí iría la lógica para guardar los datos de la factura
+            alert('Factura guardada correctamente');
+            cerrarModal();
+        }
+        
+        // Cerrar modal si se hace clic fuera de él
+        window.onclick = function(event) {
+            const modal = document.getElementById('modalFactura');
+            if (event.target == modal) {
+                cerrarModal();
+            }
+        }
+    </script>
 </body>
 </html>
